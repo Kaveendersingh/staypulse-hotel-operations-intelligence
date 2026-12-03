@@ -35,3 +35,40 @@ All significant project changes will be documented in this file.
 - ETL pipeline development.
 - Automated testing.
 - First development commit and GitHub push.
+## [Unreleased]
+
+### Added
+
+#### Database Infrastructure
+- Configured cloud-hosted Neon PostgreSQL database.
+- Implemented Python-based database connectivity using SQLAlchemy and Psycopg.
+- Added environment-based database configuration.
+- Introduced modular database schema version 1.1.
+- Created reusable automatic timestamp update function.
+
+#### Organization Module
+- Implemented Countries Master Table.
+- Added automatic identity generation.
+- Added primary key, unique, NOT NULL and check constraints.
+- Implemented automatic record modification timestamp trigger.
+- Added seed data for six operational markets: UAE, Saudi Arabia, Bahrain, Malaysia, Indonesia and Turkey.
+- Implemented idempotent country seed insertion.
+
+#### Testing and Quality Assurance
+- Added 15 SQL validation test cases.
+- Implemented positive and negative constraint testing.
+- Implemented transaction-based testing with rollback.
+- Validated automatic identity generation and default values.
+- Validated timestamp trigger functionality.
+- Validated seed idempotency and timezone reference values.
+- Recorded a reported 100% pass rate across all 15 planned test cases.
+
+#### Documentation
+- Added Countries Master Table Test Report (TR-001).
+- Added Countries Master Table Data Dictionary (DD-001).
+- Documented database constraints, business rules, indexes, triggers, planned relationships and known limitations.
+
+### Changed
+- Introduced modular schema v1.1 alongside the preserved schema v1.0.
+- Adopted cloud-hosted PostgreSQL for database development.
+- Introduced a table-level implementation, testing and documentation workflow.

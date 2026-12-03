@@ -99,3 +99,57 @@ Resolution: Verified dependency consistency using pip check and successfully imp
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-11-26 | Initial decision register and implementation records |
+## Implementation Decision Log — Database v1.1
+
+**Recorded on:** 03 December 2026
+
+| Decision ID | Area | Decision | Rationale | Status |
+|---|---|---|---|---|
+| IMP-001 | Database Infrastructure | Use Neon cloud-hosted PostgreSQL | Local PostgreSQL installation is restricted on the development laptop | Implemented |
+| IMP-002 | Database Connectivity | Use SQLAlchemy with Psycopg | Maintain reusable Python database connectivity | Implemented |
+| IMP-003 | Security | Store database credentials in an ignored .env file | Prevent credentials from being committed to GitHub | Implemented |
+| IMP-004 | Database Versioning | Preserve schema v1.0 and develop modular schema v1.1 | Maintain historical design and improve maintainability | Implemented |
+| IMP-005 | Database Namespace | Use a dedicated staypulse schema | Separate project objects from other database objects | Implemented |
+| IMP-006 | Primary Keys | Use automatically generated identity columns for country identifiers | Ensure unique internal identifiers without manual assignment | Implemented |
+| IMP-007 | Data Integrity | Enforce primary key, unique, NOT NULL and check constraints | Prevent invalid and duplicate master data | Implemented |
+| IMP-008 | Timestamp Management | Use TIMESTAMPTZ for audit timestamps | Support operations across multiple timezones | Implemented |
+| IMP-009 | Audit Automation | Use a reusable timestamp update function and table-level triggers | Standardize record modification tracking | Implemented |
+| IMP-010 | Master Data | Initialize six operational countries | Support the initial geographical scope of StayPulse | Implemented |
+| IMP-011 | Seed Management | Use ON CONFLICT DO NOTHING for country seeds | Prevent duplicate records during repeated seed execution | Implemented |
+| IMP-012 | Testing Strategy | Perform positive, negative and data quality testing | Validate database functionality and constraint enforcement | Implemented |
+| IMP-013 | Testing Safety | Use transactions and rollback for temporary test data | Preserve operational reference data during testing | Implemented |
+| IMP-014 | Documentation | Maintain table-level data dictionaries and test reports | Improve traceability, maintainability and technical understanding | Implemented |
+| IMP-015 | Development Workflow | Follow incremental table-level implementation, testing, documentation and version control | Reduce integration risks and improve development quality | Adopted |
+| IMP-016 | Data Privacy | Use synthetic operational data and public reference data only | Protect confidential company and guest information | Adopted |
+| IMP-017 | Database Execution | Execute SQL manually through Neon during initial development | Understand database behavior before introducing automated deployment | Adopted |
+| IMP-018 | Regression Testing | Introduce automated database regression testing in a later implementation phase | Support repeatable validation as the database grows | Planned |
+| IMP-019 | Financial Reporting | Maintain local currency at country level and use USD for global reporting | Support standardized cross-country financial analysis | Partially Implemented |
+| IMP-020 | Timezone Management | Maintain country-level default timezones and future property-level timezone configuration | Support accurate local operational scheduling | Partially Implemented |
+
+### Implementation Checkpoint — Countries Master Table
+
+- Database schema version: 1.1
+- Module: Organization and Employee Hierarchy
+- Implemented table: staypulse.countries
+- Initial master records: 6
+- Planned SQL test cases: 15
+- Reported passed test cases: 15
+- Reported failed test cases: 0
+- Reported pass rate: 100%
+- Test report: TR-001
+- Data dictionary: DD-001
+- Next implementation target: Hubs Master Table
+
+### Known Technical Limitations
+
+- Country and currency code constraints validate format rather than official ISO membership.
+- Timezone names have been validated through SQL tests but are not enforced by a database constraint.
+- Identity sequences may contain gaps after rolled-back transactions.
+- Automated schema deployment and regression testing remain pending.
+- Planned foreign key relationships will be implemented with dependent tables.
+
+### Pending Business Decision Consolidation
+
+Previously discussed business requirements and design decisions will be consolidated into the formal decision log before the implementation of their respective modules.
+
+This implementation checkpoint does not replace or renumber existing business decision IDs.
