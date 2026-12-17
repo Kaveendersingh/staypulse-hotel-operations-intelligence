@@ -268,3 +268,55 @@ This project is licensed under the MIT License.
 ---
 
 StayPulse — Transforming Hotel Operations into Actionable Intelligence.
+## V2 Development Checkpoint - 2026-12-18
+
+StayPulse V2 uses reproducible synthetic hotel data across
+12 physical hotels, 15 commercial listings and 815 contracted rooms.
+
+### Dataset Summary
+
+| Dataset | Records |
+|---|---:|
+| Guests | 53,431 |
+| Bookings | 71,196 |
+| Booking Items | 83,614 |
+| Booking Room Nights | 302,681 |
+| Daily Inventory | 4,380 |
+| Payments | 89,509 |
+| Ancillary Revenue | 44,925 |
+| Exchange Rates | 2,496 |
+| Reviews | 23,154 |
+| Review Issues | 5,277 |
+| RCA Cases | 5,277 |
+| Digital Check-ins | 58,874 |
+| Guest Communications | 236,274 |
+| Smart Locks | 676 |
+| Smart Lock Events | 40,805 |
+| Maintenance Tickets | 1,482 |
+
+The listed datasets contain 1,024,051 records, excluding
+other master and reference tables.
+
+### Validation Results
+
+- PostgreSQL database size: 272 MB.
+- All executed final database audit checks passed.
+- 43 validated foreign key constraints.
+- 10 SQL reporting views.
+- Zero booking revenue reconciliation mismatches.
+- Power BI V2 refresh completed with 174 retained DAX measures.
+- Historical occupancy: 87.07%.
+- Exact 72-hour review conversion: 31.89%.
+
+### Current Implementation Status
+
+The V2 development database, core ETL rebuild, SQL reporting
+views and Power BI model refresh are complete.
+
+The Executive Overview report page is under development.
+Additional report pages, Excel pipeline verification,
+sentiment analysis, anomaly detection, web application,
+application deployment and CI/CD remain pending.
+
+All datasets are synthetic and are intended for portfolio
+and educational purposes.

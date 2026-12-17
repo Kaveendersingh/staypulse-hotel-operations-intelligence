@@ -153,3 +153,22 @@ Resolution: Verified dependency consistency using pip check and successfully imp
 Previously discussed business requirements and design decisions will be consolidated into the formal decision log before the implementation of their respective modules.
 
 This implementation checkpoint does not replace or renumber existing business decision IDs.
+## 2026-12-18 - V2 Rebuild Decisions
+
+| Decision | Rationale |
+|---|---|
+| Separate V2 development database | Protect the existing V1 database and support safe rebuilds. |
+| Fixed historical reporting period | Enable reproducible synthetic data generation and comparisons. |
+| Demand-driven booking generation | Achieve more realistic hotel occupancy and seasonality. |
+| Transactional rebuild scripts | Support integrity validation and rollback on failure. |
+| Exact actual-checkout timestamps | Calculate 72-hour review eligibility accurately. |
+| Preserve existing Power BI model | Avoid rebuilding 174 existing DAX measures. |
+| Bridge-level maintenance incidents | Avoid duplicate tickets for locks sharing a bridge. |
+| Exclude generated data and credentials from Git | Protect sensitive configuration and avoid repository bloat. |
+
+Booking-specific lock access event generation remains pending
+until room-level allocation mapping is verified.
+
+The existing scheduled checkout-date cohort relationship
+is retained for reporting; review eligibility uses the
+actual checkout timestamp.

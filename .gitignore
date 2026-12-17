@@ -255,3 +255,9 @@ reports/*
 
 # VS Code settings
 .vscode/
+# StayPulse V2 generated data
+/data/raw_v2/
+/data/validation/
+.env
+.env.*
+!.env.example

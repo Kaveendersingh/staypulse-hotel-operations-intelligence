@@ -1,0 +1,67 @@
+﻿=================================================================
+STAYPULSE V2 - FINAL DATABASE AUDIT
+=================================================================
+
+TABLE RECONCILIATION
+physical_properties                              12 | PASSED
+properties                                       15 | PASSED
+guests                                       53,431 | PASSED
+bookings                                     71,196 | PASSED
+booking_items                                83,614 | PASSED
+booking_room_nights                         302,681 | PASSED
+physical_property_inventory_daily             4,380 | PASSED
+payments                                     89,509 | PASSED
+ancillary_revenue                            44,925 | PASSED
+exchange_rates                                2,496 | PASSED
+reviews                                      23,154 | PASSED
+review_issues                                 5,277 | PASSED
+review_rca                                    5,277 | PASSED
+checkin_events                               58,874 | PASSED
+guest_communications                        236,274 | PASSED
+smart_locks                                     676 | PASSED
+smart_lock_events                            40,805 | PASSED
+smart_lock_maintenance                        1,482 | PASSED
+
+BOOKING STATUS DISTRIBUTION
+CANCELLED 6846
+CHECKED_IN 657
+CHECKED_OUT 58217
+CONFIRMED 2738
+NO_SHOW 2738
+
+REVENUE RECONCILIATION
+Booking revenue mismatches: 0
+
+REVIEW RECONCILIATION
+reviews: 23,154
+missing_checkout: 0
+before_checkout: 0
+within_72_hours: 18,568
+after_72_hours: 4,586
+
+FOREIGN KEY CONSTRAINT AUDIT
+total_foreign_keys: 43
+unvalidated_foreign_keys: 0
+
+AVAILABLE SQL VIEWS
+vw_booking_summary
+vw_communication_sla
+vw_complaint_performance
+vw_daily_occupancy
+vw_daily_room_revenue
+vw_digital_adoption
+vw_payment_summary
+vw_review_summary
+vw_smart_lock_health
+vw_weekly_top_issues
+
+Total SQL views: 10
+
+DATABASE SIZE
+272 MB
+
+TOTAL FAILED AUDIT CHECKS: 0
+=================================================================
+ALL EXECUTED DATABASE AUDIT CHECKS PASSED
+=================================================================
+

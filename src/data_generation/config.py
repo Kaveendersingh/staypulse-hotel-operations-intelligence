@@ -101,3 +101,43 @@ if __name__ == "__main__":
         print(f"{key}: {value:,}")
 
     print("\nConfiguration loaded successfully!")
+    # =====================================================
+# Inventory-driven booking generation configuration
+# =====================================================
+
+DEMAND_CONFIG = {
+    "target_occupancy": 0.87,
+    "minimum_daily_occupancy": 0.45,
+    "maximum_daily_occupancy": 0.98,
+
+    "average_length_of_stay": 3.5,
+    "average_rooms_per_booking": 1.2,
+
+    "cancellation_rate": 0.10,
+    "no_show_rate": 0.04,
+
+    "repeat_guest_rate": 0.25,
+    "dual_listing_booking_share": 0.25,
+
+    "future_booking_days": 14,
+
+    "overbooking_probability": 0.02,
+    "maximum_overbooking_rate": 0.05,
+
+    "inventory_aware_generation": True
+}
+
+MONTHLY_DEMAND_WEIGHTS = {
+    1: 1.05,
+    2: 1.00,
+    3: 1.02,
+    4: 0.95,
+    5: 0.90,
+    6: 0.85,
+    7: 0.90,
+    8: 0.92,
+    9: 0.98,
+    10: 1.05,
+    11: 1.10,
+    12: 1.15
+}

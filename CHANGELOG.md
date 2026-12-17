@@ -72,3 +72,39 @@ All significant project changes will be documented in this file.
 - Introduced modular schema v1.1 alongside the preserved schema v1.0.
 - Adopted cloud-hosted PostgreSQL for database development.
 - Introduced a table-level implementation, testing and documentation workflow.
+## 2026-12-18 - V2 Data and BI Checkpoint
+
+### Added
+
+- Demand-driven booking generation and inventory planning.
+- Development database ETL for 71,196 bookings.
+- Financial, review, RCA and digital operations rebuilds.
+- Historical smart lock telemetry and maintenance records.
+- Final database reconciliation report.
+- Power BI-compatible reporting view migration.
+- Executive Overview dashboard initial layout.
+
+### Changed
+
+- Rebuilt occupancy from 2.68% to 87.07%.
+- Updated Power BI connection to the V2 development database.
+- Preserved the existing 174 DAX measures.
+- Added actual check-in and checkout timestamps to booking reporting.
+- Added exact review delay and 72-hour eligibility fields.
+
+### Fixed
+
+- Corrected 72-hour review conversion calculation.
+- Previously, 15,107 reviewed bookings were classified as timely.
+- Exact timestamp-based validation confirmed 18,568 timely reviews.
+
+### Verified
+
+- All executed final database audit checks passed.
+- Zero booking revenue reconciliation mismatches.
+- Power BI record counts reconciled against PostgreSQL.
+
+### Pending
+
+- Complete dashboard visual design and interaction testing.
+- Excel automation verification, analytics, application and CI/CD.
